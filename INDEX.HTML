@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAgro Calc | Simulador de Impacto</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>EcoAgro <span>Calc</span></h1>
+        <p>Simule o impacto ambiental da tecnologia na sua produção.</p>
+    </header>
+
+    <main class="container">
+        <section class="card form-section">
+            <h2>Dados da Propriedade</h2>
+            <div class="input-group">
+                <label for="hectares">Tamanho da área (Hectares):</label>
+                <input type="number" id="hectares" placeholder="Ex: 50" min="1">
+            </div>
+            <div class="input-group">
+                <label for="tecnologia">Nível de Tecnologia:</label>
+                <select id="tecnologia">
+                    <option value="0.3">Tecnologia Básica (Manejo simples)</option>
+                    <option value="0.6">Tecnologia Intermediária (Sensores + IoT)</option>
+                    <option value="0.9">Agricultura de Precisão (IA + Automação)</option>
+                </select>
+            </div>
+            <button onclick="calcularImpacto()">Simular Impacto</button>
+        </section>
+
+        <section id="results" class="results-hidden">
+            <div class="dashboard">
+                <div class="result-card">
+                    <h3>Água Economizada</h3>
+                    <p id="res-agua">0 L</p>
+                    <small>por ano</small>
+                </div>
+                <div class="result-card">
+                    <h3>CO₂ Reduzido</h3>
+                    <p id="res-co2">0 kg</p>
+                    <small>carbono sequestrado</small>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="impactChart"></canvas>
+            </div>
+
+            <div class="tips-section" id="tips-container">
+                <h3>💡 Como melhorar seus números?</h3>
+                <ul id="tips-list">
+                    </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
